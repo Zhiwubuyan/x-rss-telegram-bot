@@ -1,0 +1,25 @@
+[project]
+name = "feed-to-telegram-watcher"
+version = "0.1.0"
+description = "Watch RSS/Atom feeds, including X via RSSHub, and publish new items to a Telegram channel."
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9.0",
+    "feedparser>=6.0.11",
+    "python-dotenv>=1.0.0",
+    "python-telegram-bot>=21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+feed-watcher = "feed_to_telegram.main:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
